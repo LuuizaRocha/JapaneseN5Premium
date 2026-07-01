@@ -1,0 +1,64 @@
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideInLeft { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
+@keyframes slideInRight { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+@keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
+@keyframes pulseGreen {
+  0%{box-shadow:0 0 0 0 rgba(76,175,80,0.6)}
+  100%{box-shadow:0 0 0 20px rgba(76,175,80,0)}
+}
+@keyframes float {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@keyframes bubbleIn { from{opacity:0;transform:scale(0.8) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
+@keyframes logoIn { from{opacity:0;transform:scale(0.5) rotate(-10deg)} to{opacity:1;transform:scale(1) rotate(0)} }
+@keyframes splashLoad { from{width:0} to{width:100%} }
+@keyframes toastIn { from{opacity:0;transform:translateX(100px)} to{opacity:1;transform:translateX(0)} }
+@keyframes modalIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+@keyframes petalFall {
+  0%{transform:translateY(0) translateX(0) rotate(0);opacity:0.7}
+  100%{transform:translateY(110vh) translateX(200px) rotate(720deg);opacity:0}
+}
+@keyframes confettiFall {
+  0%{transform:translateY(-100vh) rotate(0);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+@keyframes glow {
+  0%,100%{filter:drop-shadow(0 0 5px rgba(255,215,0,0.3))}
+  50%{filter:drop-shadow(0 0 20px rgba(255,215,0,0.8))}
+}
+
+.anim-fadein { animation: fadeIn 400ms ease; }
+.anim-fadeinup { animation: fadeInUp 500ms ease; }
+.anim-slideleft { animation: slideInLeft 500ms ease; }
+.anim-slideright { animation: slideInRight 500ms ease; }
+.anim-glow { animation: glow 2s ease-in-out infinite; }
+
+/* Stagger */
+.stagger > * { opacity: 0; animation: fadeInUp 500ms ease forwards; }
+.stagger > *:nth-child(1){animation-delay:50ms}
+.stagger > *:nth-child(2){animation-delay:100ms}
+.stagger > *:nth-child(3){animation-delay:150ms}
+.stagger > *:nth-child(4){animation-delay:200ms}
+.stagger > *:nth-child(5){animation-delay:250ms}
+.stagger > *:nth-child(6){animation-delay:300ms}
+.stagger > *:nth-child(7){animation-delay:350ms}
+.stagger > *:nth-child(8){animation-delay:400ms}
+.stagger > *:nth-child(9){animation-delay:450ms}
+.stagger > *:nth-child(10){animation-delay:500ms}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,11 @@
+/* Overrides temáticos adicionais */
+[data-theme="light"] .hero-title {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme="neon"] .btn-primary {
+  box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary);
+}
+[data-theme="neon"] .card { border-color: rgba(0,245,255,0.15); }

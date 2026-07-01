@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese N5 Premium — Aprenda japonês do zero ao JLPT N5</title>
+<meta name="description" content="Plataforma premium de estudo de japonês: Hiragana, Katakana, Kanji, Gramática, Vocabulário e Exercícios até o JLPT N5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Splash -->
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">日</div>
+    <div class="splash-title">Japanese N5 Premium</div>
+    <div class="splash-subtitle">Sua jornada para dominar o japonês</div>
+    <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+    <div class="splash-text" id="splash-text">Preparando suas lições...</div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-brand-logo">日</div>
+      <span>Japanese N5 Premium</span>
+    </a>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+    <div class="navbar-links">
+      <a class="navbar-link" href="index.html">Home</a>
+      <a class="navbar-link" href="kana.html">Kana</a>
+      <a class="navbar-link" href="kanji.html">Kanji</a>
+      <a class="navbar-link" href="gramatica.html">Gramática</a>
+      <a class="navbar-link" href="vocabulario.html">Vocabulário</a>
+      <a class="navbar-link" href="frases.html">Frases</a>
+      <a class="navbar-link" href="flashcards.html">Flashcards</a>
+      <a class="navbar-link" href="exercicios.html">Exercícios</a>
+      <a class="navbar-link" href="dashboard.html">Dashboard</a>
+      <a class="navbar-link" href="configuracoes.html">Config</a>
+    </div>
+    <div class="navbar-user">
+      <div class="navbar-user-info">
+        <div class="navbar-xp" data-xp>0 XP</div>
+        <div class="navbar-level" data-level>Nv 1</div>
+      </div>
+      <div class="avatar">私</div>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="anim-slideleft">
+    <div class="badge badge-accent" style="margin-bottom:16px">🌸 JLPT N5</div>
+    <h1 class="hero-title">Bem-vindo à sua jornada para dominar o japonês.</h1>
+    <p class="hero-subtitle">Aprenda Hiragana, Katakana, Kanji, Gramática e Vocabulário até o JLPT N5 de forma divertida, organizada e no seu ritmo.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="hiragana.html">🚀 Começar a Estudar</a>
+      <a class="btn btn-secondary btn-lg" href="dashboard.html" id="continue-btn">📊 Ver Meu Progresso</a>
+    </div>
+    <div id="daily-phrase" style="margin-top:32px;padding:16px;background:var(--glass-bg);border-radius:12px;border-left:3px solid var(--accent);font-style:italic;color:var(--text-secondary)"></div>
+  </div>
+  <div class="hero-visual anim-slideright">
+    <div style="text-align:center;color:white;padding:32px;position:relative;z-index:2">
+      <div style="font-family:var(--font-title);font-size:8rem;line-height:1;margin-bottom:8px">日本語</div>
+      <div style="font-family:var(--font-subtitle);font-size:1.4rem;opacity:0.9">nihongo</div>
+      <div style="margin-top:24px;font-size:0.95rem;opacity:0.7">Do zero ao JLPT N5</div>
+    </div>
+  </div>
+</section>
+
+<!-- Matérias -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Escolha por onde começar</div>
+      <div class="section-subtitle">Cada área do estudo tem uma trilha própria com progresso salvo automaticamente.</div>
+    </div>
+  </div>
+  <div class="grid-cards stagger" id="subjects-grid"></div>
+</section>
+
+<!-- Missão diária + estatísticas rápidas -->
+<section class="section">
+  <div class="grid-2">
+    <div class="card">
+      <h3>🎯 Missão Diária</h3>
+      <p style="color:var(--text-secondary);margin-bottom:16px">Complete as missões de hoje para ganhar XP extra.</p>
+      <div id="daily-missions"></div>
+    </div>
+    <div class="card">
+      <h3>⚡ Suas Estatísticas</h3>
+      <p style="color:var(--text-secondary);margin-bottom:16px">Um resumo do seu progresso.</p>
+      <div class="grid-3" id="quick-stats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Curiosidade -->
+<section class="section">
+  <div class="glass-card" id="curiosity"></div>
+</section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer-links">
+    <a href="sobre.html">Sobre</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="progresso.html">Progresso</a>
+    <a href="configuracoes.html">Configurações</a>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Voltar ao topo</a>
+  </div>
+  <div>Japanese N5 Premium • v1.0 • <span id="days-count"></span></div>
+</footer>
+
+<!-- Data + Scripts -->
+<script src="data/hiragana.js"></script>
+<script src="data/katakana.js"></script>
+<script src="data/kanji_n5.js"></script>
+<script src="data/vocabulary.js"></script>
+<script src="data/grammar.js"></script>
+<script src="data/sentences.js"></script>
+<script src="data/particles.js"></script>
+<script src="data/achievements.js"></script>
+<script src="data/quizzes.js"></script>
+
+<script src="js/storage.js"></script>
+<script src="js/random.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/xp.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/router.js"></script>
+<script src="js/kana.js"></script>
+<script src="js/kanji.js"></script>
+<script src="js/grammar.js"></script>
+<script src="js/flashcards.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+// Home dinâmica
+document.addEventListener('DOMContentLoaded', () => {
+  // splash: some após ~2s
+  setTimeout(()=>{
+    document.getElementById('splash')?.classList.add('hide');
+    if(Storage.get().firstVisit){ Storage.set({firstVisit:false}); }
+  }, Storage.get().firstVisit ? 2200 : 400);
+
+  // frase do dia
+  document.getElementById('daily-phrase').textContent = '💭 ' + Rand.pick(window.PHRASES);
+
+  // cards
+  const subjects = [
+    {icon:'あ', title:'Hiragana', desc:'Aprenda os 46 símbolos essenciais do primeiro alfabeto japonês.', href:'hiragana.html', total:46, key:'learnedKana', filter:s=>window.HIRAGANA.some(h=>h.kana===s)},
+    {icon:'ア', title:'Katakana', desc:'Domine o alfabeto usado para palavras estrangeiras.', href:'katakana.html', total:46, key:'learnedKana', filter:s=>window.KATAKANA.some(h=>h.kana===s)},
+    {icon:'漢', title:'Kanji N5', desc:'Os 100+ kanjis oficiais do JLPT N5.', href:'kanji.html', total:window.KANJI_N5.length, key:'kanjiStudied'},
+    {icon:'📚', title:'Vocabulário', desc:'Mais de 100 palavras essenciais categorizadas.', href:'vocabulario.html', total:window.VOCABULARY.length, key:'vocabStudied'},
+    {icon:'📖', title:'Gramática', desc:'Todas as estruturas fundamentais do N5 explicadas.', href:'gramatica.html', total:window.GRAMMAR.length, static:true},
+    {icon:'💬', title:'Frases', desc:'Frases prontas comentadas em português.', href:'frases.html', total:window.SENTENCES.length, static:true},
+    {icon:'🎴', title:'Flashcards', desc:'Revise com cartões inteligentes de repetição espaçada.', href:'flashcards.html', static:true},
+    {icon:'✍', title:'Exercícios', desc:'Quizzes aleatórios para fixar tudo o que você aprendeu.', href:'exercicios.html', static:true},
+    {icon:'📊', title:'Dashboard', desc:'Veja seu progresso, sequência, conquistas e calendário.', href:'dashboard.html', static:true},
+  ];
+  const s = Storage.get();
+  document.getElementById('subjects-grid').innerHTML = subjects.map(sub => {
+    let pct = 0, done = 0;
+    if(!sub.static){
+      const arr = (s[sub.key]||[]);
+      done = sub.filter ? arr.filter(sub.filter).length : arr.length;
+      pct = Math.min(100, Math.round((done/(sub.total||1))*100));
+    }
+    return `
+      <a class="card subject-card" href="${sub.href}">
+        <div class="subject-card-icon jp">${sub.icon}</div>
+        <div class="subject-card-title">${sub.title}</div>
+        <div class="subject-card-desc">${sub.desc}</div>
+        ${!sub.static ? `
+          <div class="subject-card-progress">
+            <div class="progress-label"><span>Progresso</span><span>${done}/${sub.total} • ${pct}%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
+          </div>`:''}
+      </a>
+    `;
+  }).join('');
+
+  // missões diárias
+  const missions = Storage.get().dailyMissions || [];
+  document.getElementById('daily-missions').innerHTML = missions.length ? missions.map(m => `
+    <div style="padding:12px;background:var(--bg-surface);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>
+        <div>${m.text}</div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">Recompensa: +${m.xp} XP</div>
+      </div>
+      <span class="badge badge-xp">+${m.xp}</span>
+    </div>`).join('') : '<div class="empty">Nenhuma missão hoje</div>';
+
+  // estatísticas rápidas
+  const acc = s.totalAnswered ? Math.round((s.totalCorrect/s.totalAnswered)*100) : 0;
+  document.getElementById('quick-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value">${s.streak}</div><div class="stat-label">Sequência</div></div>
+    <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value">${s.xp}</div><div class="stat-label">XP</div></div>
+    <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-value">${acc}%</div><div class="stat-label">Precisão</div></div>
+  `;
+
+  // curiosidade
+  const cur = Rand.pick(window.CURIOSITIES);
+  document.getElementById('curiosity').innerHTML = `
+    <div class="section-header" style="margin-bottom:8px">
+      <div class="section-title">🎌 Você Sabia?</div>
+    </div>
+    <h3 style="color:var(--accent)">${cur.title}</h3>
+    <p style="color:var(--text-secondary)">${cur.text}</p>
+  `;
+
+  // days count
+  document.getElementById('days-count').textContent = `${(s.daysStudied||[]).length} dia(s) estudado(s)`;
+
+  // splash texto rotativo
+  const texts = ['Preparando suas lições...','Organizando os kanjis...','Seu mascote está acordando...','Montando exercícios...'];
+  let i=0; const st = document.getElementById('splash-text');
+  const iv = setInterval(()=>{ if(!st) return clearInterval(iv); st.textContent = texts[++i % texts.length]; }, 500);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: var(--space-xl) 0;
+    min-height: auto;
+  }
+  .hero-visual { height: 300px; order: -1; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .navbar-links { position: fixed; top: 60px; right: -100%; flex-direction: column; background: var(--bg-card); padding: var(--space-lg); border-radius: 16px 0 0 16px; box-shadow: var(--shadow-lg); transition: right 300ms ease; max-width: 260px; width: 80%; height: calc(100vh - 60px); overflow-y: auto;}
+  .navbar-links.open { right: 0; }
+  .mobile-toggle { display: grid; place-items: center; }
+  .navbar-user-info { display: none; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 var(--space-md); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .kana-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+}

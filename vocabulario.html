@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulário N5 — Japanese N5 Premium</title>
+<meta name="description" content="Palavras essenciais categorizadas por tema.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="navbar-brand"><div class="navbar-brand-logo">日</div><span>Japanese N5 Premium</span></a>
+  <button class="mobile-toggle" aria-label="Menu">☰</button>
+  <div class="navbar-links">
+    <a class="navbar-link" href="index.html">Home</a>
+    <a class="navbar-link" href="kana.html">Kana</a>
+    <a class="navbar-link" href="kanji.html">Kanji</a>
+    <a class="navbar-link" href="gramatica.html">Gramática</a>
+    <a class="navbar-link" href="vocabulario.html">Vocabulário</a>
+    <a class="navbar-link" href="frases.html">Frases</a>
+    <a class="navbar-link" href="flashcards.html">Flashcards</a>
+    <a class="navbar-link" href="exercicios.html">Exercícios</a>
+    <a class="navbar-link" href="dashboard.html">Dashboard</a>
+    <a class="navbar-link" href="configuracoes.html">Config</a>
+  </div>
+  <div class="navbar-user">
+    <div class="navbar-user-info"><div class="navbar-xp" data-xp>0 XP</div><div class="navbar-level" data-level>Nv 1</div></div>
+    <div class="avatar">私</div>
+  </div>
+</div></nav>
+<main class="container">
+<header class="page-header anim-fadeinup">
+  <h1 class="page-title">Vocabulário 語彙</h1>
+  <p class="page-description">Palavras essenciais categorizadas por tema.</p>
+</header>
+<section class="section">
+  <div id="vocab-filters" class="chip-group"></div>
+  <div id="vocab-list" class="stagger" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+</main>
+<footer class="footer container">
+  <div class="footer-links"><a href="index.html">Home</a><a href="sobre.html">Sobre</a><a href="configuracoes.html">Configurações</a></div>
+  <div>Japanese N5 Premium • v1.0</div>
+</footer>
+<script src="data/hiragana.js"></script>
+<script src="data/katakana.js"></script>
+<script src="data/kanji_n5.js"></script>
+<script src="data/vocabulary.js"></script>
+<script src="data/grammar.js"></script>
+<script src="data/sentences.js"></script>
+<script src="data/particles.js"></script>
+<script src="data/achievements.js"></script>
+<script src="data/quizzes.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/random.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/xp.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/router.js"></script>
+<script src="js/kana.js"></script>
+<script src="js/kanji.js"></script>
+<script src="js/grammar.js"></script>
+<script src="js/flashcards.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{
+  const cats=[...new Set(VOCABULARY.map(v=>v.cat))];
+  let cur='all';
+  function draw(){
+    const f=document.getElementById('vocab-filters');
+    f.innerHTML='<button class="chip '+(cur==='all'?'active':'')+'" data-c="all">Todos</button>'+cats.map(c=>'<button class="chip '+(cur===c?'active':'')+'" data-c="'+c+'">'+c+'</button>').join('');
+    f.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;draw();}));
+    const list=cur==='all'?VOCABULARY:VOCABULARY.filter(v=>v.cat===cur);
+    document.getElementById('vocab-list').innerHTML=list.map(v=>'<div class="vocab-item"><div><div class="vocab-jp">'+v.jp+'</div><div class="vocab-kana">'+v.kana+' • '+v.romaji+'</div></div><div class="vocab-meaning">'+v.pt+'</div><span class="badge">'+v.cls+'</span></div>').join('');
+  }
+  draw();
+});</script>
+</body></html>

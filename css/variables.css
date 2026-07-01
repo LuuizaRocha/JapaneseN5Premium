@@ -1,0 +1,145 @@
+/* ============================================
+   JAPANESE N5 PREMIUM - DESIGN TOKENS
+   ============================================ */
+
+:root {
+  /* --- Cores Primárias --- */
+  --primary: #7A1F2B;
+  --primary-light: #9A3040;
+  --primary-dark: #5A0F1B;
+  --secondary: #B33A3A;
+  --accent: #C9A227;
+  --accent-light: #D4B94E;
+  --accent-dark: #A8861A;
+
+  /* --- Fundos --- */
+  --bg-dark: #141414;
+  --bg-light: #F7F5F2;
+  --card-dark: #1F1F1F;
+  --card-light: #FFFFFF;
+  --surface-dark: #2A2A2A;
+  --surface-light: #EDEBE8;
+
+  /* --- Texto --- */
+  --text-dark: #FFFFFF;
+  --text-dark-secondary: rgba(255,255,255,0.7);
+  --text-dark-muted: rgba(255,255,255,0.4);
+  --text-light: #2A2A2A;
+  --text-light-secondary: rgba(42,42,42,0.7);
+  --text-light-muted: rgba(42,42,42,0.4);
+
+  /* --- Estado --- */
+  --success: #4CAF50;
+  --error: #E53935;
+  --warning: #FF9800;
+  --info: #2196F3;
+
+  /* --- XP/Gamificação --- */
+  --xp-color: #FFD700;
+  --streak-color: #FF6B35;
+  --level-color: #7C4DFF;
+
+  /* --- Glass --- */
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  --glass-blur: 16px;
+
+  /* --- Bordas --- */
+  --radius-card: 16px;
+  --radius-btn: 14px;
+  --radius-input: 12px;
+  --radius-sm: 8px;
+
+  /* --- Sombras --- */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.15);
+  --shadow-md: 0 8px 25px rgba(0,0,0,0.2);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.3);
+  --shadow-glow: 0 0 20px rgba(122,31,43,0.3);
+
+  /* --- Espaçamentos --- */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* --- Transições --- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* --- Fontes --- */
+  --font-title: 'Noto Serif JP', serif;
+  --font-subtitle: 'Zen Old Mincho', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+  --font-number: 'Inter', sans-serif;
+
+  /* --- Tema ativo (default: escuro) --- */
+  --bg: var(--bg-dark);
+  --bg-card: var(--card-dark);
+  --bg-surface: var(--surface-dark);
+  --text: var(--text-dark);
+  --text-secondary: var(--text-dark-secondary);
+  --text-muted: var(--text-dark-muted);
+}
+
+/* Temas */
+[data-theme="light"] {
+  --bg: var(--bg-light);
+  --bg-card: var(--card-light);
+  --bg-surface: var(--surface-light);
+  --text: var(--text-light);
+  --text-secondary: var(--text-light-secondary);
+  --text-muted: var(--text-light-muted);
+  --glass-bg: rgba(255,255,255,0.6);
+  --glass-border: rgba(0,0,0,0.08);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+[data-theme="sakura"] {
+  --bg: #1a0a10;
+  --bg-card: #2a1520;
+  --bg-surface: #3a2030;
+  --primary: #E91E63;
+  --secondary: #F48FB1;
+  --accent: #FFD54F;
+}
+
+[data-theme="neon"] {
+  --bg: #0a0a1a;
+  --bg-card: #12122a;
+  --bg-surface: #1a1a3a;
+  --primary: #FF006E;
+  --secondary: #00F5FF;
+  --accent: #FFE600;
+}
+
+[data-theme="matcha"] {
+  --bg: #0a1a0a;
+  --bg-card: #152015;
+  --bg-surface: #1a2a1a;
+  --primary: #4CAF50;
+  --secondary: #81C784;
+  --accent: #C9A227;
+}
+
+[data-theme="bamboo"] {
+  --bg: #0f1a0a;
+  --bg-card: #1a2510;
+  --bg-surface: #253018;
+  --primary: #6D8B3C;
+  --secondary: #8BC34A;
+  --accent: #D4A017;
+}
+
+[data-theme="traditional"] {
+  --bg: #1a1410;
+  --bg-card: #2a2018;
+  --bg-surface: #3a2d20;
+  --primary: #8B4513;
+  --secondary: #CD853F;
+  --accent: #DAA520;
+}
